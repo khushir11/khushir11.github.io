@@ -27,7 +27,7 @@
     (function () {
       var saved = null;
       try { saved = localStorage.getItem('theme'); } catch (e) {}
-      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      var theme = saved || 'dark';
       document.documentElement.setAttribute('data-theme', theme);
     })();
   </script>
@@ -84,8 +84,9 @@
       <h1 class="hero-name" id="heroName"><span>Khushi</span> <span>Rai</span></h1>
       <div class="hero-body">
         <div class="hero-intro">
-          <p class="hero-lede">I build full-stack web applications and practical machine-learning tools, and I care about software that explains its own numbers honestly.</p>
-          <p class="hero-focus">My work so far spans Flask and PostgreSQL back ends, MERN applications, REST APIs, and scikit-learn models served behind them.</p>
+          <p class="hero-kicker">Software engineering · Full-stack development · Applied AI</p>
+          <p class="hero-lede">I turn ideas into useful software — from polished web experiences to data-driven applications.</p>
+          <p class="hero-focus">I work across Python, JavaScript, React, Node.js and SQL, with hands-on projects in web development, machine learning and API integration.</p>
           <div class="actions">
             <a class="button button-primary" href="#projects">View projects</a>
             <a class="button" href="MY-RESUME.pdf" download="Khushi-Rai-Resume.pdf">
@@ -223,21 +224,20 @@
         <span class="section-num" aria-hidden="true">07</span>
         <h2 id="github-title">GitHub activity</h2>
       </header>
-      <div class="section-body">
-        <p class="muted gh-note">Pulled live from the public GitHub API when you open this page.</p>
-        <dl class="gh-stats" id="ghStats" aria-live="polite">
-          <div><dt>Public repositories</dt><dd id="ghRepos">…</dd></div>
-          <div><dt>Followers</dt><dd id="ghFollowers">…</dd></div>
-          <div><dt>Most common languages</dt><dd id="ghLangs">…</dd></div>
-          <div><dt>Last push</dt><dd id="ghLastPush">…</dd></div>
-        </dl>
+      <div class="section-body github-feature">
+        <p class="github-intro">I use GitHub to document what I build, share project code and keep learning in public.</p>
+        <div class="github-card">
+          <div>
+            <span class="github-label">OPEN SOURCE · PROJECT WORK · CODE</span>
+            <h3>Explore my work on GitHub.</h3>
+            <p>Browse repositories, implementation details and the code behind my featured projects.</p>
+          </div>
+          <a class="button button-primary" href="https://github.com/khushir11" target="_blank" rel="noopener">Visit GitHub</a>
+        </div>
         <figure class="gh-graph" id="ghGraph">
           <img src="https://ghchart.rshah.org/b7791f/khushir11" alt="Khushi Rai's GitHub contribution graph for the past year" loading="lazy" width="663" height="104">
-          <figcaption>Contributions over the past year</figcaption>
+          <figcaption>Contribution activity · GitHub</figcaption>
         </figure>
-        <h3 class="sub-head">Recently updated repositories</h3>
-        <ul class="repo-list" id="repoList"></ul>
-        <p class="gh-error" id="ghError" hidden>GitHub's API didn't respond (it limits unauthenticated requests per hour). Everything is on <a href="https://github.com/khushir11" target="_blank" rel="noopener">github.com/khushir11</a>.</p>
       </div>
     </section>
 

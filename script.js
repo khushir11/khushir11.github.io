@@ -285,60 +285,10 @@ $('#lightboxClose').addEventListener('click', () => lightbox.close());
 lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
 lightbox.addEventListener('close', () => { if (lastFocus) lastFocus.focus(); });
 
-/* ---------- GitHub (live, no invented fallbacks) ---------- */
-async function loadGitHub() {
-  const CACHE_KEY = 'gh-cache-v1';
-  let data = null;
-  try {
-    const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
-    if (cached && Date.now() - cached.at < 30 * 60 * 1000) data = cached.data;
-  } catch (e) { /* storage unavailable */ }
-
-  try {
-    if (!data) {
-      const [userRes, reposRes] = await Promise.all([
-        fetch(`https://api.github.com/users/${GITHUB_USER}`),
-        fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`)
-      ]);
-      if (!userRes.ok || !reposRes.ok) throw new Error('GitHub API unavailable');
-      data = { user: await userRes.json(), repos: await reposRes.json() };
-      try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data })); } catch (e) { /* ignore */ }
-    }
-
-    const own = data.repos.filter((r) => !r.fork && r.name.toLowerCase() !== `${GITHUB_USER}`.toLowerCase());
-    const counts = {};
-    own.forEach((r) => { if (r.language) counts[r.language] = (counts[r.language] || 0) + 1; });
-    const langs = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3);
-    const lastPush = own.map((r) => r.pushed_at).sort().pop();
-    const fmt = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-
-    $('#ghRepos').textContent = data.user.public_repos;
-    $('#ghFollowers').textContent = data.user.followers;
-    const langEl = $('#ghLangs');
-    langEl.classList.add('is-text');
-    langEl.textContent = langs.length ? langs.map(([l, n]) => `${l} (${n})`).join(', ') : 'Not reported';
-    langEl.title = 'Primary language of each public, non-fork repository';
-    const pushEl = $('#ghLastPush');
-    pushEl.classList.add('is-text');
-    pushEl.textContent = lastPush ? fmt(lastPush) : 'Not reported';
-
-    $('#repoList').innerHTML = own.slice(0, 6).map((r) => `
-      <li><a href="${r.html_url}" target="_blank" rel="noopener">
-        <span class="repo-name">${esc(r.name)}</span>
-        <span class="repo-desc">${esc(r.description || 'No description yet')}</span>
-        <span class="repo-meta">${r.language ? esc(r.language) + ', ' : ''}updated ${fmt(r.pushed_at)}</span>
-      </a></li>`).join('');
-  } catch (err) {
-    ['ghRepos', 'ghFollowers', 'ghLangs', 'ghLastPush'].forEach((id) => { $('#' + id).textContent = '—'; });
-    $('#repoList').hidden = true;
-    $('#ghError').hidden = false;
-  }
-}
-
-// Hide the contribution chart cleanly if the image service is down.
-const ghImg = $('#ghGraph img');
-ghImg.addEventListener('error', () => { $('#ghGraph').hidden = true; });
-if (ghImg.complete && ghImg.naturalWidth === 0) $('#ghGraph').hidden = true;
+/* ---------- GitHub ---------- */
+/* GitHub API metrics were removed from the public page.
+   Unauthenticated API rate limits caused empty placeholders and distracted from the work.
+   The profile link and contribution graph remain available. */
 
 /* ---------- Header, nav, theme ---------- */
 const header = $('.site-header');
@@ -396,4 +346,4 @@ $('#year').textContent = new Date().getFullYear();
 /* ---------- Init ---------- */
 renderProjects();
 renderCerts();
-loadGitHub();
+
