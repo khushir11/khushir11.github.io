@@ -1,364 +1,281 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Khushi Rai - Software Engineer & Full Stack Developer</title>
-<meta name="description" content="Khushi Rai - Software Engineer, Full Stack MERN Developer, and ML Enthusiast at SRM IST Chennai."/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-<link rel="stylesheet" href="style.css"/>
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khushi Rai, Software Engineer</title>
+  <meta name="description" content="Khushi Rai is a Computer Science and Engineering student at SRM IST (2027) building full-stack web applications and practical machine-learning tools, including Sleep360, StudyNotion and RecallIQ.">
+  <meta name="author" content="Khushi Rai">
+  <link rel="canonical" href="https://khushir11.github.io/">
+  <meta name="theme-color" content="#0F1A2C" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F3F5F9" media="(prefers-color-scheme: light)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://khushir11.github.io/">
+  <meta property="og:title" content="Khushi Rai, Software Engineer">
+  <meta property="og:description" content="Full-stack and machine-learning projects by Khushi Rai, B.Tech CSE (Software Engineering), SRM IST, class of 2027.">
+  <meta property="og:image" content="https://khushir11.github.io/assets/projects/sleep360-dashboard.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    // Apply the saved or system theme before first paint to avoid a flash.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Khushi Rai",
+    "url": "https://khushir11.github.io/",
+    "jobTitle": "Software Engineering Student",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "SRM Institute of Science and Technology" },
+    "sameAs": ["https://github.com/khushir11", "https://www.linkedin.com/in/khushi-rai-2653192aa/"]
+  }
+  </script>
 </head>
 <body>
-<!-- LOADER -->
-<div id="loader">
-  <div class="loader-logo">KR</div>
-  <div class="loader-bar"><div class="loader-fill"></div></div>
-</div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- PARTICLES -->
-<div id="particles"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 5.5h18v13H3z M3.5 6l8.5 7 8.5-7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+  </svg>
 
-<!-- CURSOR -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-glow" id="cursorGlow"></div>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="wordmark" href="#top" aria-label="Khushi Rai, back to top">Khushi Rai</a>
+      <nav class="site-nav" aria-label="Sections">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navList">Menu</button>
+        <ul id="navList">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#github">GitHub</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </header>
 
-<!-- SCROLL PROGRESS -->
-<div class="scroll-bar" id="scrollBar"></div>
-
-<!-- NAV -->
-<nav id="navbar">
-  <div class="nav-logo">KR.</div>
-  <ul class="nav-links">
-    <li><a href="#hero">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#github">GitHub</a></li>
-    <li><a href="#certifications">Certs</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="nav-right">
-    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
-    <a href="#contact" class="hire-btn magnetic" aria-label="Hire Khushi">Hire Me</a>
-    <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
-  </div>
-</nav>
-<div class="mobile-nav" id="mobileNav">
-  <a href="#hero" onclick="closeMobileNav()">Home</a>
-  <a href="#about" onclick="closeMobileNav()">About</a>
-  <a href="#skills" onclick="closeMobileNav()">Skills</a>
-  <a href="#experience" onclick="closeMobileNav()">Experience</a>
-  <a href="#projects" onclick="closeMobileNav()">Projects</a>
-  <a href="#github" onclick="closeMobileNav()">GitHub</a>
-  <a href="#certifications" onclick="closeMobileNav()">Certifications</a>
-  <a href="#contact" onclick="closeMobileNav()">Contact</a>
-</div>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid" style="position:relative;z-index:1">
-    <div class="hero-content">
-      <div class="hero-badge"><span></span> Open to Opportunities</div>
-      <h1 class="hero-h1">Hi, I'm <span class="grad-text">Khushi Rai</span></h1>
-      <div class="typed-wrap"><span id="typed"></span><span style="color:var(--accent);animation:blink 1s infinite">|</span></div>
-      <p class="hero-desc">Building intelligent software that solves real-world problems. CSE student at SRM IST specializing in Full Stack Development & Machine Learning.</p>
-      <div class="hero-btns">
-        <a href="MY-RESUME.pdf" target="_blank" rel="noopener" class="btn btn-primary magnetic" aria-label="Open Khushi Rai resume PDF"><i class="fas fa-eye"></i> View Resume</a>
-<a href="MY-RESUME.pdf" class="btn btn-outline magnetic" download="Khushi-Rai-Resume.pdf" aria-label="Download Khushi Rai resume PDF"><i class="fas fa-download"></i> Download Resume</a>
-        <a href="#contact" class="btn btn-outline magnetic" aria-label="Contact Khushi Rai"><i class="fas fa-paper-plane"></i> Contact Me</a>
-        <a href="#projects" class="btn btn-ghost magnetic" aria-label="View featured projects"><i class="fas fa-code"></i> View Projects</a>
-      </div>
-      <div class="hero-socials">
-        <a href="https://github.com/khushir11" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/khushi-rai-2653192aa" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        <a href="mailto:raikhushi9652@gmail.com" class="social-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
-        <a href="#contact" class="social-icon magnetic" aria-label="Contact Me"><i class="fas fa-paper-plane"></i></a>
-      </div>
-    </div>
-    <div class="hero-photo-wrap">
-      <div class="photo-ring">
-        <img src="assets/profile-photo.jpg" class="photo-img" id="photoEl" alt="Khushi Rai professional profile photo" loading="eager" decoding="async"/>
-      </div>
-      <div class="float-badge fb1"><span><i class="fab fa-react"></i></span> React.js</div>
-      <div class="float-badge fb2"><span><i class="fab fa-python"></i></span> Python</div>
-      <div class="float-badge fb3"><span><i class="fas fa-brain"></i></span> ML / AI</div>
-      <div class="float-badge fb4"><span><i class="fab fa-aws"></i></span> AWS</div>
-    </div>
-  </div>
-  <div style="position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:var(--text3);font-size:0.8rem;display:flex;flex-direction:column;align-items:center;gap:0.5rem;animation:bounce 2s infinite">
-    <span>Scroll</span><i class="fas fa-chevron-down"></i>
-  </div>
-</section>
-<!-- ABOUT -->
-<section id="about">
-  <div class="reveal">
-    <div class="section-label">01 / About Me</div>
-    <h2 class="section-title">Who I Am</h2>
-  </div>
-  <div class="about-grid" style="margin-top:3rem">
-    <div class="about-text reveal">
-      <p>Hi, I'm <strong>Khushi Rai</strong>, a Computer Science Engineering student specializing in Software Engineering at SRM Institute of Science and Technology (2023-2027).</p>
-      <p>I enjoy designing <strong>scalable web applications</strong> and <strong>AI-powered software</strong> that solve practical problems. My interests span Full Stack Development, Machine Learning, Artificial Intelligence, Cloud Computing, and Data Structures & Algorithms.</p>
-      <p>I love learning new technologies, building impactful products, participating in hackathons, and continuously improving my software engineering skills.</p>
-      <div class="interest-tags">
-        <span class="tag">Full Stack Dev</span>
-        <span class="tag">Machine Learning</span>
-        <span class="tag">AI Applications</span>
-        <span class="tag">Cloud Computing</span>
-        <span class="tag">DSA</span>
-        <span class="tag">Hackathons</span>
-      </div>
-    </div>
-    <div class="reveal">
-      <div class="about-stats">
-        <div class="stat-card"><div class="stat-num">8.46</div><div class="stat-label">CGPA / 10</div></div>
-        <div class="stat-card"><div class="stat-num" data-target="6" data-prefix="">6+</div><div class="stat-label">Major Projects</div></div>
-        <div class="stat-card"><div class="stat-num" data-target="200" data-prefix="">200+</div><div class="stat-label">Problems Solved</div></div>
-        <div class="stat-card"><div class="stat-num" data-target="4" data-prefix="">4+</div><div class="stat-label">Certifications</div></div>
-      </div>
-      <div style="margin-top:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap">
-        <a href="https://github.com/khushir11" target="_blank" rel="noopener" class="btn btn-outline" style="font-size:0.85rem"><i class="fab fa-github"></i> GitHub Profile</a>
-        <a href="https://www.linkedin.com/in/khushi-rai-2653192aa" target="_blank" rel="noopener" class="btn btn-outline" style="font-size:0.85rem"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="reveal">
-    <div class="section-label">02 / Technical Skills</div>
-    <h2 class="section-title">What I Work With</h2>
-    <p class="section-subtitle">A curated toolkit built through projects, internships, and continuous self-learning.</p>
-  </div>
-  <div class="skills-grid">
-    <div class="skill-category reveal">
-      <div class="skill-cat-header"><div class="skill-cat-icon" style="background:rgba(99,102,241,0.1);color:#6366f1"><i class="fas fa-code"></i></div><div class="skill-cat-title">Programming Languages</div></div>
-      <div class="skill-pills"><span class="skill-pill">Python</span><span class="skill-pill">Java</span><span class="skill-pill">JavaScript</span><span class="skill-pill">SQL</span></div>
-    </div>
-    <div class="skill-category reveal">
-      <div class="skill-cat-header"><div class="skill-cat-icon" style="background:rgba(6,182,212,0.1);color:#06b6d4"><i class="fas fa-palette"></i></div><div class="skill-cat-title">Frontend</div></div>
-      <div class="skill-pills"><span class="skill-pill">React.js</span><span class="skill-pill">HTML5</span><span class="skill-pill">CSS3</span></div>
-    </div>
-    <div class="skill-category reveal">
-      <div class="skill-cat-header"><div class="skill-cat-icon" style="background:rgba(16,185,129,0.1);color:#10b981"><i class="fas fa-server"></i></div><div class="skill-cat-title">Backend</div></div>
-      <div class="skill-pills"><span class="skill-pill">Node.js</span><span class="skill-pill">Express.js</span><span class="skill-pill">Flask</span><span class="skill-pill">REST APIs</span></div>
-    </div>
-    <div class="skill-category reveal">
-      <div class="skill-cat-header"><div class="skill-cat-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b"><i class="fas fa-database"></i></div><div class="skill-cat-title">Databases</div></div>
-      <div class="skill-pills"><span class="skill-pill">MongoDB</span><span class="skill-pill">MySQL</span></div>
-    </div>
-    <div class="skill-category reveal">
-      <div class="skill-cat-header"><div class="skill-cat-icon" style="background:rgba(236,72,153,0.1);color:#ec4899"><i class="fas fa-cloud"></i></div><div class="skill-cat-title">Cloud & Tools</div></div>
-      <div class="skill-pills"><span class="skill-pill">AWS Cloud</span><span class="skill-pill">Git</span><span class="skill-pill">GitHub</span><span class="skill-pill">VS Code</span><span class="skill-pill">Postman</span></div>
-    </div>
-    <div class="skill-category reveal">
-      <div class="skill-cat-header"><div class="skill-cat-icon" style="background:rgba(139,92,246,0.1);color:#8b5cf6"><i class="fas fa-brain"></i></div><div class="skill-cat-title">Core CS & ML</div></div>
-      <div class="skill-pills"><span class="skill-pill">DSA</span><span class="skill-pill">OOP</span><span class="skill-pill">DBMS</span><span class="skill-pill">OS</span><span class="skill-pill">Machine Learning</span><span class="skill-pill">AI</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="reveal">
-    <div class="section-label">03 / Experience</div>
-    <h2 class="section-title">Work Experience</h2>
-  </div>
-  <div class="timeline" style="margin-top:3rem;max-width:800px">
-    <div class="timeline-item reveal">
-      <div class="timeline-dot"></div>
-      <div class="exp-card">
-        <div class="exp-top">
-          <div class="exp-title-row">
-            <div class="company-logo" aria-hidden="true">FC</div>
-            <div>
-            <div class="exp-title">Software Development Intern</div>
-            <div class="exp-company"><i class="fas fa-building" style="margin-right:0.4rem"></i>FranConnect India Software Pvt. Ltd.</div>
-            </div>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroName">
+      <h1 class="hero-name" id="heroName"><span>Khushi</span> <span>Rai</span></h1>
+      <div class="hero-body">
+        <div class="hero-intro">
+          <p class="hero-lede">I build full-stack web applications and practical machine-learning tools, and I care about software that explains its own numbers honestly.</p>
+          <p class="hero-focus">My work so far spans Flask and PostgreSQL back ends, MERN applications, REST APIs, and scikit-learn models served behind them.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#projects">View projects</a>
+            <a class="button" href="MY-RESUME.pdf" download="Khushi-Rai-Resume.pdf">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download resume
+            </a>
+            <a class="button" href="#contact">Contact me</a>
           </div>
-          <div class="exp-date">Dec 2025 - Jan 2026</div>
         </div>
-        <div class="exp-tech">
-          <span>SaaS</span><span>Application Workflows</span><span>Manual Testing</span><span>Quality Assurance</span>
+        <dl class="hero-facts">
+          <div><dt>Studying</dt><dd>B.Tech Computer Science and Engineering (Software Engineering), SRM Institute of Science and Technology, graduating 2027</dd></div>
+          <div><dt>Most recently</dt><dd>Software Development Intern, FranConnect India, Dec 2025 to Jan 2026</dd></div>
+          <div><dt>Elsewhere</dt><dd class="hero-links">
+            <a href="https://github.com/khushir11" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+            <a href="https://www.linkedin.com/in/khushi-rai-2653192aa/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+          </dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <header class="section-head">
+        <span class="section-num" aria-hidden="true">01</span>
+        <h2 id="about-title">About</h2>
+      </header>
+      <div class="section-body about">
+        <div class="prose">
+          <p>I'm a final-year Computer Science and Engineering student specialising in Software Engineering at SRM Institute of Science and Technology, Kattankulathur, graduating in 2027.</p>
+          <p>Most of what I've learned has come from building complete projects end to end: designing the data model, writing the API, building the interface, and then testing that the whole thing behaves the way it claims to. I'm most interested in full-stack development and in applied machine learning, where a model is one part of a useful product rather than the whole story.</p>
+          <p>When I approach a problem, I start with what the user actually needs to decide, keep the logic in small testable pieces, and say plainly where a result is an estimate. In Sleep360 and RecallIQ, for example, the models are labelled as trained on synthetic data wherever their output appears.</p>
+          <p>My four-week internship at FranConnect gave me a first look at how a production SaaS product is evaluated and kept reliable.</p>
         </div>
-        <ul class="exp-resp">
-          <li>Completed a four-week internship gaining exposure to FranConnect’s cloud-based SaaS platform for franchise and multi-location business management.</li>
-          <li>Explored application workflows to understand user interactions and expected application behavior.</li>
-          <li>Learned fundamental manual testing practices, including checking functionality and identifying unexpected behavior.</li>
-          <li>Communicated potential issues to mentors for review and feedback.</li>
-          <li>Gained introductory knowledge of software quality assurance, product workflows, and maintaining reliable applications.</li>
+        <figure class="portrait">
+          <img src="assets/profile.jpg" width="506" height="608" alt="Portrait of Khushi Rai" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <header class="section-head">
+        <span class="section-num" aria-hidden="true">02</span>
+        <h2 id="skills-title">Technical skills</h2>
+      </header>
+      <div class="section-body">
+        <dl class="skill-table">
+          <div><dt>Programming</dt><dd>Python, Java, JavaScript, SQL</dd></div>
+          <div><dt>Frontend</dt><dd>React.js, HTML5, CSS3</dd></div>
+          <div><dt>Backend</dt><dd>Node.js, Express.js, Flask</dd></div>
+          <div><dt>Databases</dt><dd>MongoDB, MySQL, PostgreSQL</dd></div>
+          <div><dt>Tools and technologies</dt><dd>Git, GitHub, REST APIs, AWS</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <header class="section-head">
+        <span class="section-num" aria-hidden="true">03</span>
+        <h2 id="experience-title">Experience</h2>
+      </header>
+      <div class="section-body">
+        <ol class="timeline">
+          <li class="role">
+            <div class="role-when"><time datetime="2025-12">Dec 2025</time> to <time datetime="2026-01">Jan 2026</time><span>Noida, India</span></div>
+            <div class="role-what">
+              <h3>Software Development Intern</h3>
+              <p class="role-org">FranConnect India Software Pvt. Ltd.</p>
+              <p>A four-week internship working with FranConnect's cloud-based SaaS platform for franchise and multi-location business management.</p>
+              <ul>
+                <li>Explored the platform's application workflows to understand how franchise and multi-location businesses use it day to day.</li>
+                <li>Evaluated application functionality against expected behaviour across those workflows.</li>
+                <li>Learned manual testing fundamentals: checking functionality step by step and identifying unexpected application behaviour.</li>
+                <li>Reported potential issues to mentors for review and feedback.</li>
+                <li>Gained an introductory understanding of software quality assurance and the role of testing in keeping a product reliable.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <header class="section-head">
+        <span class="section-num" aria-hidden="true">04</span>
+        <h2 id="projects-title">Featured projects</h2>
+      </header>
+      <div class="section-body">
+        <div class="project-list" id="projectList"></div>
+
+        <div class="archive">
+          <h3>Also built</h3>
+          <a class="archive-item" href="https://github.com/khushir11/CareerConnect" target="_blank" rel="noopener">
+            <span class="archive-title">CareerConnect</span>
+            <span class="archive-desc">A MERN job portal with role-based dashboards for recruiters and applicants, JWT authentication and resume uploads. Built while following a full-stack tutorial.</span>
+            <span class="archive-meta">MongoDB, Express.js, React.js, Node.js</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section" id="certifications" aria-labelledby="certifications-title">
+      <header class="section-head">
+        <span class="section-num" aria-hidden="true">05</span>
+        <h2 id="certifications-title">Certifications</h2>
+      </header>
+      <div class="section-body">
+        <ul class="cert-list" id="certList"></ul>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="education" aria-labelledby="education-title">
+      <header class="section-head">
+        <span class="section-num" aria-hidden="true">06</span>
+        <h2 id="education-title">Education</h2>
+      </header>
+      <div class="section-body">
+        <div class="edu">
+          <div class="role-when"><time datetime="2023">2023</time> to <time datetime="2027">2027</time><span>Kattankulathur, Chennai</span></div>
+          <div class="role-what">
+            <h3>SRM Institute of Science and Technology</h3>
+            <p class="role-org">B.Tech, Computer Science and Engineering (Software Engineering)</p>
+            <p class="edu-grade"><span>CGPA</span> 8.46 / 10</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GITHUB -->
+    <section class="section" id="github" aria-labelledby="github-title">
+      <header class="section-head">
+        <span class="section-num" aria-hidden="true">07</span>
+        <h2 id="github-title">GitHub activity</h2>
+      </header>
+      <div class="section-body">
+        <p class="muted gh-note">Pulled live from the public GitHub API when you open this page.</p>
+        <dl class="gh-stats" id="ghStats" aria-live="polite">
+          <div><dt>Public repositories</dt><dd id="ghRepos">…</dd></div>
+          <div><dt>Followers</dt><dd id="ghFollowers">…</dd></div>
+          <div><dt>Most common languages</dt><dd id="ghLangs">…</dd></div>
+          <div><dt>Last push</dt><dd id="ghLastPush">…</dd></div>
+        </dl>
+        <figure class="gh-graph" id="ghGraph">
+          <img src="https://ghchart.rshah.org/b7791f/khushir11" alt="Khushi Rai's GitHub contribution graph for the past year" loading="lazy" width="663" height="104">
+          <figcaption>Contributions over the past year</figcaption>
+        </figure>
+        <h3 class="sub-head">Recently updated repositories</h3>
+        <ul class="repo-list" id="repoList"></ul>
+        <p class="gh-error" id="ghError" hidden>GitHub's API didn't respond (it limits unauthenticated requests per hour). Everything is on <a href="https://github.com/khushir11" target="_blank" rel="noopener">github.com/khushir11</a>.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <header class="section-head">
+        <span class="section-num" aria-hidden="true">08</span>
+        <h2 id="contact-title">Contact</h2>
+      </header>
+      <div class="section-body">
+        <p class="contact-lede">I'm looking for software engineering internships and graduate roles. The quickest way to reach me is email.</p>
+        <p class="contact-email"><a href="mailto:raikhushi9652@gmail.com">raikhushi9652@gmail.com</a></p>
+        <ul class="contact-links">
+          <li><a href="https://github.com/khushir11" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>github.com/khushir11</a></li>
+          <li><a href="https://www.linkedin.com/in/khushi-rai-2653192aa/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+          <li><a href="MY-RESUME.pdf" download="Khushi-Rai-Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Resume (PDF)</a></li>
         </ul>
       </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Khushi Rai, <span id="year">2026</span>. Built with HTML, CSS and JavaScript.</p>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <dialog class="case" id="caseDialog" aria-labelledby="caseTitle">
+    <div class="case-inner">
+      <button class="case-close" type="button" id="caseClose" aria-label="Close project details">Close</button>
+      <div id="caseContent"></div>
     </div>
-  </div>
-</section>
+  </dialog>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="reveal">
-    <div class="section-label">04 / Projects</div>
-    <h2 class="section-title">Featured Work</h2>
-    <p class="section-subtitle">A selection of projects built with passion, ranging from AI systems to full-stack web apps.</p>
-  </div>
-  <div class="projects-grid" id="projectsGrid"></div>
-</section>
+  <dialog class="lightbox" id="lightbox" aria-label="Certificate image">
+    <button class="case-close" type="button" id="lightboxClose" aria-label="Close image">Close</button>
+    <img id="lightboxImg" alt="">
+  </dialog>
 
-<!-- GITHUB -->
-<section id="github">
-  <div class="reveal">
-    <div class="section-label">05 / GitHub</div>
-    <h2 class="section-title">GitHub Showcase</h2>
-    <p class="section-subtitle">Live stats and repositories pulled directly from the GitHub API.</p>
-  </div>
-  <div class="github-stats-grid" id="ghStats" style="margin-top:2rem">
-    <div class="gh-stat"><div class="gh-stat-val" id="ghRepos">-</div><div class="gh-stat-label">Public Repositories</div></div>
-    <div class="gh-stat"><div class="gh-stat-val" id="ghLang">-</div><div class="gh-stat-label">Most Used Language</div></div>
-    <div class="gh-stat"><div class="gh-stat-val" id="ghPinned">-</div><div class="gh-stat-label">Pinned Projects</div></div>
-    <div class="gh-stat"><div class="gh-stat-val" id="ghCommit">-</div><div class="gh-stat-label">Latest Commit Activity</div></div>
-  </div>
-  <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:600;margin-top:2.5rem;margin-bottom:1rem;color:var(--text2)">Pinned Projects</h3>
-  <div class="gh-repos" id="ghReposList"><p class="gh-loading"><i class="fas fa-spinner fa-spin"></i> Loading repositories...</p></div>
-  <div style="margin-top:1.5rem;text-align:center">
-    <a href="https://github.com/khushir11" target="_blank" rel="noopener" class="btn btn-outline"><i class="fab fa-github"></i> View All on GitHub</a>
-  </div>
-</section>
-
-<!-- CERTIFICATIONS -->
-<section id="certifications">
-  <div class="reveal">
-    <div class="section-label">06 / Certifications</div>
-    <h2 class="section-title">Credentials</h2>
-  </div>
-  <div class="certs-grid" id="certsGrid"></div>
-</section>
-
-<!-- ACHIEVEMENTS -->
-<section id="achievements">
-  <div class="reveal">
-    <div class="section-label">07 / Achievements</div>
-    <h2 class="section-title">Milestones</h2>
-  </div>
-  <div class="achieve-grid" style="margin-top:2rem">
-    <div class="achieve-card reveal"><div class="achieve-icon" style="background:rgba(99,102,241,0.1);color:#6366f1"><i class="fas fa-code"></i></div><div class="achieve-text"><h4>200+ Coding Problems</h4><p>Solved on LeetCode, GeeksforGeeks, and similar platforms</p></div></div>
-    <div class="achieve-card reveal"><div class="achieve-icon" style="background:rgba(6,182,212,0.1);color:#06b6d4"><i class="fas fa-rocket"></i></div><div class="achieve-text"><h4>AI & Full Stack Projects</h4><p>Built 6+ production-quality projects independently</p></div></div>
-    <div class="achieve-card reveal"><div class="achieve-icon" style="background:rgba(16,185,129,0.1);color:#10b981"><i class="fas fa-briefcase"></i></div><div class="achieve-text"><h4>Software Dev Internship</h4><p>Completed internship at FranConnect India Software Pvt. Ltd.</p></div></div>
-    <div class="achieve-card reveal"><div class="achieve-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b"><i class="fas fa-trophy"></i></div><div class="achieve-text"><h4>Hack Summit 5.0</h4><p>Participated in a major national-level hackathon</p></div></div>
-    <div class="achieve-card reveal"><div class="achieve-icon" style="background:rgba(236,72,153,0.1);color:#ec4899"><i class="fas fa-bolt"></i></div><div class="achieve-text"><h4>Ossome Hacks 2.0</h4><p>Competed and submitted a working prototype</p></div></div>
-    <div class="achieve-card reveal"><div class="achieve-icon" style="background:rgba(139,92,246,0.1);color:#8b5cf6"><i class="fas fa-star"></i></div><div class="achieve-text"><h4>DAYZERO Hackathon</h4><p>Participated and built under time constraints</p></div></div>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section id="education">
-  <div class="reveal">
-    <div class="section-label">08 / Education</div>
-    <h2 class="section-title">Academic Background</h2>
-  </div>
-  <div style="margin-top:3rem">
-    <div class="edu-card reveal">
-      <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
-      <div>
-        <div class="edu-title">SRM Institute of Science and Technology</div>
-        <div class="edu-sub">B.Tech Computer Science Engineering (Software Engineering)</div>
-        <div class="edu-meta">Chennai, India &nbsp;|&nbsp; 2023 - 2027</div>
-        <div class="edu-cgpa">CGPA: 8.46 / 10</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="reveal">
-    <div class="section-label">09 / Contact</div>
-    <h2 class="section-title">Get in Touch</h2>
-    <p class="section-subtitle">I'm currently open to internship and full-time opportunities. Drop me a message!</p>
-  </div>
-  <div class="contact-grid">
-    <div class="contact-info reveal">
-      <div class="contact-item">
-        <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
-        <div class="contact-item-text"><h4>Email</h4><a href="mailto:raikhushi9652@gmail.com">raikhushi9652@gmail.com</a></div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-item-icon"><i class="fab fa-github"></i></div>
-        <div class="contact-item-text"><h4>GitHub</h4><a href="https://github.com/khushir11" target="_blank" rel="noopener">github.com/khushir11</a></div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-item-icon"><i class="fab fa-linkedin-in"></i></div>
-        <div class="contact-item-text"><h4>LinkedIn</h4><a href="https://www.linkedin.com/in/khushi-rai-2653192aa" target="_blank" rel="noopener">linkedin.com/in/khushi-rai</a></div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
-        <div class="contact-item-text"><h4>Location</h4><p>Chennai, India</p></div>
-      </div>
-      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.5rem">
-        <a href="mailto:raikhushi9652@gmail.com" class="btn btn-primary"><i class="fas fa-envelope"></i> Email Me</a>
-        <button class="btn btn-outline" onclick="scrollToSection('projects')"><i class="fas fa-code"></i> View Work</button>
-      </div>
-    </div>
-    <div class="contact-form reveal">
-      <form id="contactForm" novalidate>
-        <div class="form-group">
-          <label for="name">Your Name</label>
-          <input type="text" id="name" name="name" placeholder="Jane Smith" required/>
-        </div>
-        <div class="form-group">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" placeholder="jane@example.com" required/>
-        </div>
-        <div class="form-group">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" placeholder="Hi Khushi, I'd love to discuss..." required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" id="submitBtn">
-          <i class="fas fa-paper-plane"></i> Send Message
-        </button>
-        <div class="form-status" id="formStatus"></div>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-links">
-    <a href="#hero">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
-    <a href="#experience">Experience</a><a href="#projects">Projects</a>
-    <a href="#certifications">Certifications</a><a href="#contact">Contact</a>
-  </div>
-  <div class="footer-socials">
-    <a href="https://github.com/khushir11" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
-    <a href="https://www.linkedin.com/in/khushi-rai-2653192aa" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-    <a href="mailto:raikhushi9652@gmail.com" class="social-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
-  </div>
-  <div class="footer-copy">Made by Khushi Rai &nbsp;|&nbsp; &copy; 2026 All Rights Reserved</div>
-</footer>
-
-<!-- MODAL -->
-<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal" id="modal">
-    <div class="modal-header">
-      <div class="modal-title" id="modalTitle">Project Details</div>
-      <button class="modal-close" onclick="closeModal()" aria-label="Close"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="modal-body" id="modalBody"></div>
-  </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
-
-
-
-
-
-

@@ -1,397 +1,399 @@
-﻿// DATA
-const PROFILE = {
-  github: 'https://github.com/khushir11',
-  linkedin: 'https://www.linkedin.com/in/khushi-rai-2653192aa',
-  email: 'raikhushi9652@gmail.com'
-};
+/* Khushi Rai, portfolio
+   Content lives in the PROJECTS and CERTIFICATIONS arrays below.
+   Edit those to update the site; the markup is rendered from them. */
 
-const EMAILJS_CONFIG = {
-  serviceId: '',
-  templateId: '',
-  publicKey: ''
-};
+'use strict';
+
+const GITHUB_USER = 'khushir11';
 
 const PROJECTS = [
-  {id:1,title:'Sleep360',subtitle:'AI Smart Sleep Monitoring System',desc:'An ML-powered platform that analyzes sleep quality, predicts attendance risk, and provides personalized health recommendations using behavioral data.',tech:['Python','Flask','Scikit-learn','Pandas','NumPy','JavaScript'],features:['Sleep quality analysis','Attendance risk prediction','ML prediction engine','Health analytics dashboard','Personalized recommendations','Interactive charts'],github:'https://github.com/khushir11/Sleep360',demo:null,images:['assets/project-ss-1.jpeg','assets/project-ss-2.jpeg'],caseStudy:'Designed as a practical ML workflow: collect sleep inputs, process them into meaningful signals, run prediction logic, and present the results through a clear dashboard for students.'},
-  {id:2,title:'CareerConnect',subtitle:'MERN Stack Job Portal',desc:'A full-stack job portal connecting candidates and recruiters with job posting, resume upload, application tracking, and role-based dashboards.',tech:['MongoDB','Express.js','React.js','Node.js','JavaScript'],features:['User authentication','Job listings','Recruiter dashboard','Candidate dashboard','Resume upload','Application tracking'],github:'https://github.com/khushir11/CareerConnect',demo:null,images:['assets/project-ss-3.jpeg','assets/project-ss-4.jpeg'],caseStudy:'Built around two user journeys: recruiters manage postings and candidates manage applications. The project emphasizes reusable MERN components and API-driven state.'},
-  {id:3,title:'StudyNotion',subtitle:'Learning Management System',desc:'A full-featured LMS built with the MERN stack, offering course creation, video lectures, progress tracking, and separate instructor/student dashboards.',tech:['MongoDB','Express.js','React.js','Node.js','REST APIs'],features:['Authentication','Course management','Video learning','Instructor dashboard','Student dashboard','Progress tracking'],github:'https://github.com/khushir11/StudyNotion',demo:'https://studynotion-frontend.vercel.app/',images:['assets/project-ss-5.jpeg','assets/project-ss-6.jpeg'],caseStudy:'Focused on a complete product flow from course creation to student learning progress, with separated dashboard experiences for instructors and learners.'},
-  {id:4,title:'RecallIQ',subtitle:'AI Customer Re-engagement Agent',desc:'An AI-native CRM platform that identifies at-risk customers and generates personalized re-engagement campaigns using AI APIs.',tech:['JavaScript','Node.js','AI APIs'],features:['Churn prediction','AI campaign generation','Customer analytics','CRM dashboard'],github:'https://github.com/khushir11/RecallIQ---Customer-Re-Engagement-Agent',demo:null,images:['assets/project-ss-1.jpeg','assets/project-ss-4.jpeg'],caseStudy:'Explores how AI can support CRM workflows by turning customer signals into recommended engagement actions and campaign copy.'},
-  {id:5,title:'Railway Management System',subtitle:'Java Desktop Application',desc:'A complete desktop application for managing train schedules, ticket booking, passenger databases, and seat allocation.',tech:['Java','SQL','Swing'],features:['Train scheduling','Ticket booking','Passenger database','Seat management'],github:'https://github.com/khushir11',demo:null,images:['assets/project-ss-2.jpeg','assets/project-ss-3.jpeg'],caseStudy:'Implemented as a database-backed desktop workflow for core railway operations, with emphasis on CRUD screens and reliable booking state.'},
-  {id:6,title:'Real-Time Chat App',subtitle:'Java Socket Programming',desc:'A multi-client real-time chat application using Java socket programming and multithreading for direct and group conversations.',tech:['Java','Socket Programming','Multithreading'],features:['One-to-one messaging','Group chat','Multiple clients','Real-time communication'],github:'https://github.com/khushir11',demo:null,images:['assets/project-ss-4.jpeg','assets/project-ss-5.jpeg'],caseStudy:'Built to understand networking fundamentals: persistent socket connections, threaded clients, and message routing across sessions.'},
-  {id:7,title:'Mental Health Chatbot',subtitle:'ML Desktop Application',desc:'An NLP-driven desktop chatbot that analyzes symptom descriptions to predict potential mental health conditions and suggest support resources.',tech:['Python','Machine Learning','NLP'],features:['NLP symptom analysis','Condition prediction','Treatment recommendation','Desktop UI'],github:'https://github.com/khushir11',demo:null,images:['assets/project-ss-6.jpeg','assets/project-ss-1.jpeg'],caseStudy:'A learning-focused ML application that combines text processing, classification logic, and a simple user-facing conversation interface.'}
-];
-
-const CERTS = [
-  {org:'Amazon Web Services',logo:'fab fa-aws',title:'AWS Certified Cloud Practitioner',credentialId:'AWS-CCP-LOCAL',date:'2024',image:'assets/aws-cloud-practitioner.png',verifyUrl:'assets/aws-cloud-practitioner.pdf',viewUrl:'assets/aws-cloud-practitioner.pdf'},
-  {org:'Amazon Web Services',logo:'fab fa-aws',title:'AWS Certified AI Practitioner',credentialId:'AWS-AI-LOCAL',date:'2024',image:'assets/aws-ai-practitioner.png',verifyUrl:'assets/aws-ai-practitioner.pdf',viewUrl:'assets/aws-ai-practitioner.pdf'},
-  {org:'Salesforce',logo:'fab fa-salesforce',title:'Agentforce Specialist',credentialId:'Cert7320030',date:'Dec 2025',image:'assets/salesforce-agentforce-specialist.png',verifyUrl:'assets/salesforce-agentforce-specialist.pdf',viewUrl:'assets/salesforce-agentforce-specialist.pdf'},
-  {org:'Cisco',logo:'fas fa-network-wired',title:'Networking Basics',credentialId:'CISCO-NB-LOCAL',date:'2025',image:'assets/cisco-networking-basics.png',verifyUrl:'assets/cisco-networking-basics.pdf',viewUrl:'assets/cisco-networking-basics.pdf'}
-];
-
-function escapeHtml(value){
-  return String(value).replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
-}
-
-function renderProjects(){
-  const grid = document.getElementById('projectsGrid');
-  grid.innerHTML = PROJECTS.map((p,i)=>`
-    <article class="project-card reveal" tabindex="0" role="button" aria-label="View details for ${escapeHtml(p.title)}" style="animation-delay:${i*0.08}s" onclick="openProjectModal(${p.id})" onkeydown="handleCardKey(event,${p.id})">
-      <div class="project-body">
-        <div class="project-tags">${p.tech.slice(0,4).map(t=>`<span class="project-tag">${escapeHtml(t)}</span>`).join('')}${p.tech.length>4?`<span class="project-tag">+${p.tech.length-4}</span>`:''}</div>
-        <div class="project-title">${escapeHtml(p.title)}</div>
-        <div class="project-desc">${escapeHtml(p.desc)}</div>
-        <div class="project-btns">
-          <a href="${p.github}" target="_blank" rel="noopener" class="project-btn pbtn-gh" onclick="event.stopPropagation()" aria-label="Open ${escapeHtml(p.title)} GitHub repository"><i class="fab fa-github"></i> GitHub</a>
-          ${p.demo?`<a href="${p.demo}" target="_blank" rel="noopener" class="project-btn pbtn-demo" onclick="event.stopPropagation()"><i class="fas fa-external-link-alt"></i> Live Demo</a>`:`<button type="button" class="project-btn pbtn-demo disabled" disabled aria-disabled="true" onclick="event.stopPropagation()"><i class="fas fa-ban"></i> No Demo</button>`}
-          <button type="button" class="project-btn pbtn-details" onclick="event.stopPropagation();openProjectModal(${p.id})"><i class="fas fa-info-circle"></i> View Details</button>
-        </div>
-      </div>
-    </article>
-  `).join('');
-}
-function handleCardKey(event,id){
-  if(event.key === 'Enter' || event.key === ' '){
-    event.preventDefault();
-    openProjectModal(id);
-  }
-}
-
-function openProjectModal(id){
-  const p = PROJECTS.find(x=>x.id===id);
-  if(!p) return;
-  document.getElementById('modalTitle').textContent=p.title;
-  document.getElementById('modalBody').innerHTML=`
-    <p style="color:var(--accent);font-weight:600;margin-bottom:0.5rem">${escapeHtml(p.subtitle)}</p>
-    <p style="color:var(--text2);line-height:1.7;margin-bottom:1.5rem">${escapeHtml(p.desc)}</p>
-    <div class="modal-grid">
-      <div>
-        <h4 style="font-family:'Space Grotesk',sans-serif;margin-bottom:0.75rem">Tech Stack</h4>
-        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem">${p.tech.map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
-      </div>
-      <div>
-        <h4 style="font-family:'Space Grotesk',sans-serif;margin-bottom:0.75rem">Features</h4>
-        <ul class="modal-list">${p.features.map(f=>`<li>${escapeHtml(f)}</li>`).join('')}</ul>
-      </div>
-    </div>
-    <h4 style="font-family:'Space Grotesk',sans-serif;margin:1.5rem 0 0.75rem">Case Study</h4>
-    <p style="color:var(--text2);line-height:1.7;margin-bottom:1.5rem">${escapeHtml(p.caseStudy)}</p>
-    <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
-      <a href="${p.github}" target="_blank" rel="noopener" class="btn btn-outline"><i class="fab fa-github"></i> View Code</a>
-      ${p.demo?`<a href="${p.demo}" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Live Demo</a>`:`<button class="btn btn-ghost" type="button" disabled aria-disabled="true"><i class="fas fa-ban"></i> Demo Not Available</button>`}
-    </div>
-  `;
-  openModal();
-}
-function renderCerts(){
-  const grid = document.getElementById('certsGrid');
-  grid.innerHTML = CERTS.map((c,i)=>`
-    <article class="cert-card reveal" style="animation-delay:${i*0.1}s">
-      <div class="cert-org-icon" aria-hidden="true"><i class="${c.logo}" style="color:var(--accent)"></i></div>
-      <div class="cert-org">${escapeHtml(c.org)}</div>
-      <div class="cert-title">${escapeHtml(c.title)}</div>
-      <div class="cert-meta">
-        <span><i class="fas fa-id-badge"></i> Credential ID: ${escapeHtml(c.credentialId)}</span>
-        <span><i class="fas fa-calendar-check"></i> Issue Date: ${escapeHtml(c.date)}</span>
-      </div>
-      <div class="cert-btns">
-        <a href="${c.verifyUrl}" target="_blank" rel="noopener" class="cert-btn cert-verify"><i class="fas fa-check-circle"></i> Verify Certificate</a>
-        <a href="${c.viewUrl}" target="_blank" rel="noopener" class="cert-btn cert-view"><i class="fas fa-eye"></i> View Certificate</a>
-      </div>
-    </article>
-  `).join('');
-}
-
-async function loadGitHub(){
-  const username='khushir11';
-  try{
-    const [userRes,reposRes]=await Promise.all([
-      fetch(`https://api.github.com/users/${username}`),
-      fetch(`https://api.github.com/users/${username}/repos?per_page=100&sort=updated`)
-    ]);
-    if(!userRes.ok||!reposRes.ok) throw new Error('GitHub API unavailable');
-    const user=await userRes.json();
-    const repos=await reposRes.json();
-
-    const langCount={};
-    repos.forEach(r=>{if(r.language)langCount[r.language]=(langCount[r.language]||0)+1});
-    const topLang=Object.entries(langCount).sort((a,b)=>b[1]-a[1])[0];
-const showRepos = [
   {
-    name: 'Sleep360',
-    description: 'AI-powered sleep monitoring and attendance risk prediction.',
-    language: 'Python',
-    stargazers_count: 0,
-    forks_count: 0,
-    html_url: 'https://github.com/khushir11/Sleep360'
-  },
-  {
-    name: 'StudyNotion',
-    description: 'MERN-stack e-learning platform with course management and learning progress.',
-    language: 'JavaScript',
-    stargazers_count: 0,
-    forks_count: 0,
-    html_url: 'https://github.com/khushir11/StudyNotion'
-  },
-  {
-    name: 'RecallIQ',
-    description: 'AI-powered customer re-engagement agent.',
-    language: 'JavaScript',
-    stargazers_count: 0,
-    forks_count: 0,
-    html_url: 'https://github.com/khushir11/RecallIQ---Customer-Re-Engagement-Agent'
-  }
-];
-    const latestRepo=repos[0];
-
-    document.getElementById('ghRepos').textContent=user.public_repos ?? repos.length;
-    document.getElementById('ghLang').textContent=topLang?topLang[0]:'N/A';
-    document.getElementById('ghPinned').textContent=showRepos.length;
-    document.getElementById('ghCommit').textContent=latestRepo?.updated_at ? new Date(latestRepo.updated_at).toLocaleDateString(undefined,{month:'short',day:'numeric'}) : 'N/A';
-
-    document.getElementById('ghReposList').innerHTML=showRepos.map(r=>`
-      <a href="${r.html_url}" target="_blank" rel="noopener" class="gh-repo-card" aria-label="Open ${escapeHtml(r.name)} on GitHub">
-        <div class="gh-repo-name"><i class="fas fa-code-branch"></i>${escapeHtml(r.name)}</div>
-        <div class="gh-repo-desc">${escapeHtml(r.description||'Repository details available on GitHub.')}</div>
-        <div class="gh-repo-meta">
-          ${r.language?`<span>${escapeHtml(r.language)}</span>`:''}
-          <span>${r.stargazers_count || 0} stars</span>
-          <span>${r.forks_count || 0} forks</span>
-        </div>
-      </a>
-    `).join('');
-  }catch(e){
-    ['ghRepos','ghLang','ghPinned','ghCommit'].forEach(id=>{
-      const labels={ghRepos:'Public',ghLang:'JavaScript',ghPinned:'3',ghCommit:'API limited'};
-      document.getElementById(id).textContent=labels[id];
-    });
-    
-const featuredFallback = [
-  {
+    id: 'sleep360',
     title: 'Sleep360',
-    subtitle: 'AI Smart Sleep Monitoring System',
-    tech: ['Python'],
-    github: 'https://github.com/khushir11/Sleep360'
+    kind: 'AI-powered smart sleep monitoring system',
+    summary: 'A student wellness platform that connects sleep, attendance and study planning. Students log a night in about 20 seconds and mark classes as they go; Sleep360 turns that into attendance forecasts, a fatigue estimate and recommendations, and explains every number it shows.',
+    highlights: [
+      'Sleep monitoring with a transparent four-part sleep score',
+      'Attendance analytics with end-of-semester forecasting',
+      'Safe-skip and classes-needed analysis per subject',
+      'Machine-learning fatigue prediction with per-user explanations',
+      'Personalised wellness recommendations from a 15-rule engine',
+      'Claude-powered assistant grounded in the user’s own data',
+      'Interactive dashboards and a weekly PDF report'
+    ],
+    tech: ['Python', 'Flask', 'PostgreSQL', 'Pandas', 'NumPy', 'Scikit-learn', 'HTML', 'CSS', 'JavaScript'],
+    problem: 'Students juggle attendance rules, deadlines and irregular sleep, but the tools they use treat these separately. Attendance calculators don’t know an institution’s rules, sleep trackers don’t know about exams, and neither explains why a number changed.',
+    implementation: [
+      'Flask application factory with REST blueprints, Pydantic request validation and a service layer of plain, unit-tested Python modules (sleep metrics, attendance maths, planner, recommendations, reports).',
+      'SQLAlchemy 2.0 models with Alembic migrations, running on PostgreSQL in production and SQLite in development.',
+      'Fatigue model pipeline comparing logistic regression, random forest and gradient boosting with grouped cross-validation; logistic regression was selected because the tree models did not beat it. One shared feature function is used for training and serving.',
+      'AI assistant that calls Claude through the Anthropic API with a compact numeric context, runs a crisis-language check first, and falls back to a deterministic, data-grounded answer engine when no API key is configured.',
+      'Server-rendered page shells with ES-module JavaScript and Chart.js, a strict Content Security Policy, a pytest suite and GitHub Actions CI, Docker and a Render blueprint.'
+    ],
+    note: 'The fatigue model is trained on simulated data, because no real student dataset was available. The app says so wherever the estimate appears.',
+    github: 'https://github.com/khushir11/Sleep360',
+    demo: null,
+    shots: [
+      { src: 'assets/projects/sleep360-dashboard.jpg', w: 1200, h: 1230, label: 'Dashboard', alt: 'Sleep360 dashboard showing last night’s sleep, sleep score breakdown, a 14-night chart and attendance by subject' },
+      { src: 'assets/projects/sleep360-attendance.jpg', w: 1200, h: 966, label: 'Attendance', alt: 'Sleep360 attendance page with per-subject percentages, safe skips and classes needed' },
+      { src: 'assets/projects/sleep360-insights.jpg', w: 1200, h: 1318, label: 'Insights', alt: 'Sleep360 insights page with sleep duration, schedule and attendance trend charts' },
+      { src: 'assets/projects/sleep360-assistant.jpg', w: 1200, h: 791, label: 'Assistant', alt: 'Sleep360 AI assistant chat with suggested questions about sleep and attendance' }
+    ]
   },
   {
+    id: 'studynotion',
     title: 'StudyNotion',
-    subtitle: 'Learning Management System',
-    tech: ['React.js', 'Node.js'],
-    github: 'https://github.com/khushir11/StudyNotion'
+    kind: 'MERN stack EdTech platform',
+    summary: 'A full-stack e-learning platform that connects instructors and students. Instructors create and manage courses; students enrol, learn through video lessons and track their progress.',
+    highlights: [
+      'Instructor and student interaction',
+      'Course creation and management',
+      'User authentication',
+      'Video-based learning',
+      'Progress tracking',
+      'REST API integration'
+    ],
+    tech: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'JavaScript', 'REST APIs'],
+    problem: 'Instructors need a simple way to publish structured video courses, and learners need one place to find a course, follow it lesson by lesson and see how far they have got.',
+    implementation: [
+      'React.js interfaces for browsing, course creation and the learning view.',
+      'RESTful APIs built with Node.js and Express.js connecting the frontend and backend.',
+      'MongoDB for storing users, courses and learning data.',
+      'User authentication and course management functionality.'
+    ],
+    note: null,
+    github: null,
+    demo: 'https://studynotion-frontend.vercel.app/',
+    shots: []
   },
   {
+    id: 'recalliq',
     title: 'RecallIQ',
-    subtitle: 'AI Customer Re-engagement Agent',
-    tech: ['JavaScript', 'Node.js'],
-    github: 'https://github.com/khushir11/RecallIQ---Customer-Re-Engagement-Agent'
+    kind: 'AI customer re-engagement platform',
+    summary: 'RecallIQ finds customers who are at risk of churning, explains why, recommends what to do, and sends personalised, consent-checked re-engagement emails from the business owner’s own Gmail account. Every result it reports comes from stored records.',
+    highlights: [
+      'AI-powered customer churn-risk prediction',
+      'Customer segmentation with reachability and exclusions',
+      'Personalised email campaigns with preview and test send',
+      'Gmail integration through OAuth 2.0',
+      'Customer analytics dashboard',
+      'Secure multi-user access with per-user data isolation'
+    ],
+    tech: ['Node.js', 'Express.js', 'HTML', 'CSS', 'JavaScript', 'Python', 'FastAPI', 'Scikit-learn', 'MongoDB Atlas', 'Gmail API', 'Google OAuth 2.0'],
+    problem: 'Small businesses lose repeat customers quietly. Generic email blasts ignore purchase history and consent, and many tools report opens or revenue they can’t actually measure.',
+    implementation: [
+      'Three services: a browser frontend in HTML, CSS and JavaScript, a Node.js and Express API, and a Python FastAPI service that serves the churn model.',
+      'Churn model returns a probability, a risk level and the factors that raised or lowered it, computed from the model’s own coefficients.',
+      'Six segments computed from the customer data, each showing its rule, audience size, who is reachable and who is excluded and why.',
+      'Per-user Gmail connections over OAuth 2.0 with encrypted token storage, retries with backoff for rate limits, a daily send cap and protection against double sends.',
+      'Passwords hashed with scrypt, opaque bearer tokens stored hashed, every query scoped to the signed-in user. Integration tests cover auth, isolation, campaigns and the Gmail transport.'
+    ],
+    note: 'The churn model is a demonstration model trained on synthetic customers unless it is retrained on real data. RecallIQ labels it that way in the interface. The screenshots use fictional sample customers.',
+    github: 'https://github.com/khushir11/RecallIQ',
+    demo: 'https://recalliq-garo.onrender.com',
+    demoNote: 'Hosted on a free plan, so the first load can take about a minute.',
+    shots: [
+      { src: 'assets/projects/recalliq-dashboard.jpg', w: 1400, h: 875, label: 'Dashboard', alt: 'RecallIQ dashboard with customer totals, at-risk counts and a days-since-last-order chart' },
+      { src: 'assets/projects/recalliq-segments.jpg', w: 1400, h: 875, label: 'Recommendations', alt: 'RecallIQ recommendations page showing the Sleeping loyalists segment with reachability and a personalised email' },
+      { src: 'assets/projects/recalliq-risk.jpg', w: 1400, h: 875, label: 'Churn risk', alt: 'RecallIQ churn risk table listing customers with risk percentage, top reason and next best action' }
+    ]
   }
 ];
 
-document.getElementById('ghReposList').innerHTML =
-  featuredFallback.map(p => `
-    <a href="${p.github}" target="_blank" rel="noopener noreferrer"
-       class="gh-repo-card">
-      <div class="gh-repo-name">
-        <i class="fas fa-code-branch"></i>${escapeHtml(p.title)}
-      </div>
-      <div class="gh-repo-desc">${escapeHtml(p.subtitle)}</div>
-      <div class="gh-repo-meta">
-        <span>${escapeHtml(p.tech.join(', '))}</span>
-        <span>Featured Project</span>
-      </div>
-    </a>
-  `).join('');
-
+const CERTIFICATIONS = [
+  {
+    name: 'Salesforce Certified Agentforce Specialist',
+    issuer: 'Salesforce',
+    date: 'December 2025',
+    credential: 'Credential ID 7320030',
+    image: 'assets/certificates/salesforce-agentforce-specialist.jpg',
+    links: [
+      { label: 'Verify (search by name)', href: 'https://sforce.co/verifycerts' },
+      { label: 'Certificate', href: 'assets/salesforce-agentforce-specialist.pdf' }
+    ]
+  },
+  {
+    name: 'AWS Academy Graduate: Generative AI Foundations',
+    issuer: 'AWS Academy',
+    date: 'October 2025',
+    credential: null,
+    image: null,
+    links: [{ label: 'Verify on Credly', href: 'https://www.credly.com/badges/c7f85fce-8afe-46cd-b953-7f28200f90af' }]
+  },
+  {
+    name: 'AWS Certified Cloud Practitioner',
+    issuer: 'Amazon Web Services',
+    date: 'February 2026, valid to February 2029',
+    credential: 'Validation number c34d5e2565b745129d179e1dde58bcde',
+    image: 'assets/certificates/aws-cloud-practitioner.png',
+    badge: true,
+    links: [
+      { label: 'Verify (enter validation number)', href: 'https://aws.amazon.com/verification' },
+      { label: 'Certificate', href: 'https://drive.google.com/file/d/1EB8ybvULoaKtwLzUuHs-PlCohYt3KIrZ/view' }
+    ]
+  },
+  {
+    name: 'Networking Basics',
+    issuer: 'Cisco Networking Academy',
+    date: 'October 2025',
+    credential: null,
+    image: 'assets/certificates/cisco-networking-basics.jpg',
+    links: [{ label: 'Certificate', href: 'assets/cisco-networking-basics.pdf' }]
   }
+];
+
+/* ---------- Helpers ---------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const ext = (href) => /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ' target="_blank"';
+
+/* ---------- Projects ---------- */
+function projectLinks(p, primaryDetails = true) {
+  const parts = [];
+  if (primaryDetails) parts.push(`<button class="button button-primary" type="button" data-case="${p.id}">Read the case study</button>`);
+  if (p.github) parts.push(`<a class="button" href="${p.github}" target="_blank" rel="noopener">${icon('github')}View code</a>`);
+  if (p.demo) parts.push(`<a class="button" href="${p.demo}" target="_blank" rel="noopener">${icon('external')}Live demo</a>`);
+  return parts.join('');
 }
-// CONTACT FORM
-document.getElementById('contactForm').addEventListener('submit',async function(e){
-  e.preventDefault();
-  const btn=document.getElementById('submitBtn');
-  const status=document.getElementById('formStatus');
-  const name=document.getElementById('name').value.trim();
-  const email=document.getElementById('email').value.trim();
-  const msg=document.getElementById('message').value.trim();
 
-  status.className='form-status';
-  status.style.display='';
+function renderProjects() {
+  const list = $('#projectList');
+  list.innerHTML = PROJECTS.map((p) => {
+    const media = p.shots.length
+      ? `<div class="shots" data-project="${p.id}">
+          <div class="shot-frame"><img src="${p.shots[0].src}" width="${p.shots[0].w}" height="${p.shots[0].h}" alt="${esc(p.shots[0].alt)}" loading="lazy" decoding="async"></div>
+          ${p.shots.length > 1 ? `<div class="shot-tabs" role="tablist" aria-label="${esc(p.title)} screenshots">
+            ${p.shots.map((s, i) => `<button class="shot-tab" type="button" role="tab" aria-selected="${i === 0}" data-index="${i}">${esc(s.label)}</button>`).join('')}
+          </div>` : ''}
+        </div>`
+      : `<a class="demo-panel" href="${p.demo}" target="_blank" rel="noopener">
+          <span class="demo-url">${esc(p.demo.replace(/^https:\/\//, '').replace(/\/$/, ''))}</span>
+          <span class="demo-hint">${icon('external')}Open the live app</span>
+        </a>`;
 
-  if(!name||!email||!msg){
-    status.textContent='Please fill in all fields.';status.className='form-status error';status.style.display='block';return;
-  }
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    status.textContent='Please enter a valid email address.';status.className='form-status error';status.style.display='block';return;
-  }
+    return `<article class="project" id="project-${p.id}" aria-labelledby="title-${p.id}">
+      <div class="project-top">
+        <h3 class="project-title" id="title-${p.id}">${esc(p.title)}</h3>
+        <p class="project-kind">${esc(p.kind)}</p>
+      </div>
+      ${media}
+      <div class="project-grid">
+        <div>
+          <p class="project-summary">${esc(p.summary)}</p>
+          <ul class="project-highlights">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+        </div>
+        <dl class="project-side">
+          <dt>Built with</dt>
+          <dd><ul class="stack">${p.tech.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></dd>
+          ${p.demoNote ? `<dt>Live demo</dt><dd class="muted">${esc(p.demoNote)}</dd>` : ''}
+        </dl>
+      </div>
+      <div class="actions">${projectLinks(p)}</div>
+    </article>`;
+  }).join('');
 
-  btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Sending...';
-
-  try{
-    const hasEmailJsConfig = EMAILJS_CONFIG.serviceId && EMAILJS_CONFIG.templateId && EMAILJS_CONFIG.publicKey;
-    if(typeof emailjs!=='undefined' && hasEmailJsConfig){
-      await emailjs.send(EMAILJS_CONFIG.serviceId,EMAILJS_CONFIG.templateId,{from_name:name,from_email:email,reply_to:email,message:msg,to_name:'Khushi'},EMAILJS_CONFIG.publicKey);
-      status.textContent='Message sent! I\'ll get back to you soon.';
-      status.className='form-status success';
-      status.style.display='block';
-      this.reset();
-    }else{
-      window.location.href=`mailto:raikhushi9652@gmail.com?subject=Portfolio Inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`)}`;
-      status.textContent='Your mail client has been opened with the message pre-filled.';
-      status.className='form-status success';
-      status.style.display='block';
+  // Screenshot tabs: swap the image in place (user-triggered only).
+  list.querySelectorAll('.shots').forEach((wrap) => {
+    const project = PROJECTS.find((p) => p.id === wrap.dataset.project);
+    const img = $('img', wrap);
+    const tabs = [...wrap.querySelectorAll('.shot-tab')];
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[next].focus();
+        select(next);
+      });
+    });
+    function select(i) {
+      const s = project.shots[i];
+      img.src = s.src; img.alt = s.alt; img.width = s.w; img.height = s.h;
+      tabs.forEach((t, j) => t.setAttribute('aria-selected', String(i === j)));
     }
-  }catch(err){
-    status.textContent='Failed to send. Please email raikhushi9652@gmail.com directly.';
-    status.className='form-status error';
-    status.style.display='block';
-  }
-  btn.disabled=false;btn.innerHTML='<i class="fas fa-paper-plane"></i> Send Message';
-});
-
-// HELPERS
-function scrollToSection(id){
-  const el=document.getElementById(id);
-  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
-}
-function openModal(){
-  document.getElementById('modalOverlay').classList.add('open');
-  document.body.style.overflow='hidden';
-}
-function closeModal(){
-  document.getElementById('modalOverlay').classList.remove('open');
-  document.body.style.overflow='';
-}
-document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-
-// CURSOR
-const cursor=document.getElementById('cursor');
-const cursorGlow=document.getElementById('cursorGlow');
-document.addEventListener('mousemove',e=>{
-  cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';
-  cursorGlow.style.left=e.clientX+'px';cursorGlow.style.top=e.clientY+'px';
-});
-document.querySelectorAll('a,button,.project-card,.cert-card').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{cursor.style.transform='translate(-50%,-50%) scale(2.5)';cursor.style.opacity='0.5'});
-  el.addEventListener('mouseleave',()=>{cursor.style.transform='translate(-50%,-50%) scale(1)';cursor.style.opacity='1'});
-});
-
-const canAnimate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.matchMedia('(pointer:fine)').matches;
-if(canAnimate){
-  document.querySelectorAll('.magnetic').forEach(el=>{
-    el.addEventListener('mousemove',e=>{
-      const rect=el.getBoundingClientRect();
-      const x=(e.clientX-rect.left-rect.width/2)*0.18;
-      const y=(e.clientY-rect.top-rect.height/2)*0.18;
-      el.style.transform=`translate(${x}px,${y}px)`;
-    });
-    el.addEventListener('mouseleave',()=>{el.style.transform=''});
   });
-
-  document.querySelectorAll('.project-card,.cert-card,.skill-category,.stat-card').forEach(card=>{
-    card.addEventListener('mousemove',e=>{
-      const rect=card.getBoundingClientRect();
-      const rx=((e.clientY-rect.top)/rect.height-0.5)*-6;
-      const ry=((e.clientX-rect.left)/rect.width-0.5)*6;
-      card.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-    });
-    card.addEventListener('mouseleave',()=>{card.style.transform=''});
-  });
-
-  const photo=document.querySelector('.photo-ring');
-  document.querySelector('.hero-photo-wrap')?.addEventListener('mousemove',e=>{
-    const rect=e.currentTarget.getBoundingClientRect();
-    const x=((e.clientX-rect.left)/rect.width-0.5)*18;
-    const y=((e.clientY-rect.top)/rect.height-0.5)*18;
-    photo.style.transform=`translate3d(${x}px,${y}px,0) rotateX(${-y/4}deg) rotateY(${x/4}deg)`;
-  });
-  document.querySelector('.hero-photo-wrap')?.addEventListener('mouseleave',()=>{photo.style.transform=''});
 }
 
-// SCROLL BAR
-window.addEventListener('scroll',()=>{
-  const pct=(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight))*100;
-  document.getElementById('scrollBar').style.width=pct+'%';
+/* ---------- Case study dialog ---------- */
+const caseDialog = $('#caseDialog');
+let lastFocus = null;
 
-  // Nav active
-  const nav=document.getElementById('navbar');
-  nav.classList.toggle('scrolled',window.scrollY>50);
-
-  // Active link
-  const sections=['hero','about','skills','experience','projects','github','certifications','achievements','education','contact'];
-  let active='';
-  sections.forEach(id=>{
-    const el=document.getElementById(id);
-    if(el&&el.getBoundingClientRect().top<120)active=id;
-  });
-  document.querySelectorAll('.nav-links a').forEach(a=>{
-    a.classList.toggle('active',a.getAttribute('href')==='#'+active);
-  });
-
-  // Reveal
-  document.querySelectorAll('.reveal').forEach(el=>{
-    if(el.getBoundingClientRect().top<window.innerHeight-80)el.classList.add('visible');
-  });
-});
-
-// NAV SMOOTH SCROLL
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',function(e){
-    const target=document.querySelector(this.getAttribute('href'));
-    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}
-  });
-});
-
-// HAMBURGER
-document.getElementById('hamburger').addEventListener('click',()=>{
-  document.getElementById('mobileNav').classList.toggle('open');
-});
-function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open')}
-
-// THEME
-const themeBtn=document.getElementById('themeBtn');
-let dark=true;
-themeBtn.addEventListener('click',()=>{
-  dark=!dark;
-  document.documentElement.setAttribute('data-theme',dark?'':'light');
-  themeBtn.innerHTML=dark?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>';
-});
-
-// TYPED
-const roles=['Software Engineer','Full Stack MERN Developer','Machine Learning Enthusiast','AI Application Developer'];
-let ri=0,ci=0,del=false;
-function type(){
-  const el=document.getElementById('typed');
-  const cur=roles[ri];
-  el.textContent=del?cur.substring(0,ci--):`${cur.substring(0,ci++)}`;
-  if(!del&&ci>cur.length){setTimeout(()=>{del=true},1400);setTimeout(type,80);return}
-  if(del&&ci<0){del=false;ri=(ri+1)%roles.length;ci=0;setTimeout(type,400);return}
-  setTimeout(type,del?45:80);
+function openCase(id) {
+  const p = PROJECTS.find((x) => x.id === id);
+  if (!p) return;
+  $('#caseContent').innerHTML = `
+    <h2 id="caseTitle">${esc(p.title)}</h2>
+    <p class="case-kind">${esc(p.kind)}</p>
+    <h3>Overview</h3>
+    <p>${esc(p.summary)}</p>
+    <h3>Problem</h3>
+    <p>${esc(p.problem)}</p>
+    <h3>Key features</h3>
+    <ul>${p.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+    <h3>Technologies</h3>
+    <ul class="stack">${p.tech.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+    <h3>My implementation</h3>
+    <ul>${p.implementation.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+    ${p.note ? `<p class="case-note">${esc(p.note)}</p>` : ''}
+    ${p.shots.length ? `<h3>Screenshots</h3><div class="case-shots">${p.shots.map((s) => `
+      <figure><img src="${s.src}" width="${s.w}" height="${s.h}" alt="${esc(s.alt)}" loading="lazy" decoding="async"><figcaption>${esc(s.label)}</figcaption></figure>`).join('')}</div>` : ''}
+    <div class="actions">${projectLinks(p, false)}</div>`;
+  lastFocus = document.activeElement;
+  caseDialog.showModal();
+  caseDialog.scrollTop = 0;
+  $('.case-inner', caseDialog).scrollTop = 0;
+  $('#caseClose').focus();
 }
-type();
 
-// PARTICLES
-function createParticles(){
-  const container=document.getElementById('particles');
-  for(let i=0;i<25;i++){
-    const p=document.createElement('div');
-    p.className='particle';
-    const size=Math.random()*3+1;
-    p.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;background:${['#6366f1','#8b5cf6','#06b6d4','#ec4899'][Math.floor(Math.random()*4)]};animation-duration:${15+Math.random()*25}s;animation-delay:${Math.random()*20}s`;
-    container.appendChild(p);
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('[data-case]');
+  if (trigger) openCase(trigger.dataset.case);
+});
+$('#caseClose').addEventListener('click', () => caseDialog.close());
+caseDialog.addEventListener('click', (e) => { if (e.target === caseDialog) caseDialog.close(); });
+caseDialog.addEventListener('close', () => { if (lastFocus) lastFocus.focus(); });
+
+/* ---------- Certifications ---------- */
+const lightbox = $('#lightbox');
+
+function renderCerts() {
+  $('#certList').innerHTML = CERTIFICATIONS.map((c, i) => `
+    <li class="cert">
+      ${c.image
+        ? `<button class="cert-thumb${c.badge ? ' is-badge' : ''}" type="button" data-cert="${i}" aria-label="View ${esc(c.name)} certificate image"><img src="${c.image}" alt="" loading="lazy" decoding="async"></button>`
+        : `<span class="cert-thumb-empty" aria-hidden="true">${esc(c.issuer)}</span>`}
+      <div>
+        <div class="cert-name">${esc(c.name)}</div>
+        <div class="cert-meta">${esc(c.issuer)}, ${esc(c.date)}${c.credential ? `<br>${esc(c.credential)}` : ''}</div>
+      </div>
+      <div class="cert-links">${c.links.map((l) => `<a href="${l.href}"${ext(l.href)}>${icon('external')}${esc(l.label)}</a>`).join('')}</div>
+    </li>`).join('');
+
+  $('#certList').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-cert]');
+    if (!btn) return;
+    const c = CERTIFICATIONS[Number(btn.dataset.cert)];
+    const img = $('#lightboxImg');
+    img.src = c.image;
+    img.alt = `${c.name} certificate`;
+    lastFocus = btn;
+    lightbox.showModal();
+  });
+}
+$('#lightboxClose').addEventListener('click', () => lightbox.close());
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+lightbox.addEventListener('close', () => { if (lastFocus) lastFocus.focus(); });
+
+/* ---------- GitHub (live, no invented fallbacks) ---------- */
+async function loadGitHub() {
+  const CACHE_KEY = 'gh-cache-v1';
+  let data = null;
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+    if (cached && Date.now() - cached.at < 30 * 60 * 1000) data = cached.data;
+  } catch (e) { /* storage unavailable */ }
+
+  try {
+    if (!data) {
+      const [userRes, reposRes] = await Promise.all([
+        fetch(`https://api.github.com/users/${GITHUB_USER}`),
+        fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`)
+      ]);
+      if (!userRes.ok || !reposRes.ok) throw new Error('GitHub API unavailable');
+      data = { user: await userRes.json(), repos: await reposRes.json() };
+      try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data })); } catch (e) { /* ignore */ }
+    }
+
+    const own = data.repos.filter((r) => !r.fork && r.name.toLowerCase() !== `${GITHUB_USER}`.toLowerCase());
+    const counts = {};
+    own.forEach((r) => { if (r.language) counts[r.language] = (counts[r.language] || 0) + 1; });
+    const langs = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const lastPush = own.map((r) => r.pushed_at).sort().pop();
+    const fmt = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+    $('#ghRepos').textContent = data.user.public_repos;
+    $('#ghFollowers').textContent = data.user.followers;
+    const langEl = $('#ghLangs');
+    langEl.classList.add('is-text');
+    langEl.textContent = langs.length ? langs.map(([l, n]) => `${l} (${n})`).join(', ') : 'Not reported';
+    langEl.title = 'Primary language of each public, non-fork repository';
+    const pushEl = $('#ghLastPush');
+    pushEl.classList.add('is-text');
+    pushEl.textContent = lastPush ? fmt(lastPush) : 'Not reported';
+
+    $('#repoList').innerHTML = own.slice(0, 6).map((r) => `
+      <li><a href="${r.html_url}" target="_blank" rel="noopener">
+        <span class="repo-name">${esc(r.name)}</span>
+        <span class="repo-desc">${esc(r.description || 'No description yet')}</span>
+        <span class="repo-meta">${r.language ? esc(r.language) + ', ' : ''}updated ${fmt(r.pushed_at)}</span>
+      </a></li>`).join('');
+  } catch (err) {
+    ['ghRepos', 'ghFollowers', 'ghLangs', 'ghLastPush'].forEach((id) => { $('#' + id).textContent = '—'; });
+    $('#repoList').hidden = true;
+    $('#ghError').hidden = false;
   }
 }
-createParticles();
 
-// LOADER
-window.addEventListener('load',()=>{
-  setTimeout(()=>{
-    document.getElementById('loader').classList.add('hidden');
-    document.querySelectorAll('.reveal').forEach(el=>{
-      if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add('visible');
-    });
-  },1600);
+// Hide the contribution chart cleanly if the image service is down.
+const ghImg = $('#ghGraph img');
+ghImg.addEventListener('error', () => { $('#ghGraph').hidden = true; });
+if (ghImg.complete && ghImg.naturalWidth === 0) $('#ghGraph').hidden = true;
+
+/* ---------- Header, nav, theme ---------- */
+const header = $('.site-header');
+const navList = $('#navList');
+const menuToggle = $('#menuToggle');
+
+menuToggle.addEventListener('click', () => {
+  const open = navList.classList.toggle('is-open');
+  menuToggle.setAttribute('aria-expanded', String(open));
+});
+navList.addEventListener('click', (e) => {
+  if (e.target.closest('a')) {
+    navList.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && navList.classList.contains('is-open')) {
+    navList.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.focus();
+  }
 });
 
-// INIT
+window.addEventListener('scroll', () => header.classList.toggle('is-scrolled', window.scrollY > 8), { passive: true });
+
+// Highlight the nav link for the section in view.
+const navLinks = [...navList.querySelectorAll('a')];
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    navLinks.forEach((a) => {
+      if (a.getAttribute('href') === `#${entry.target.id}`) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section[id]').forEach((s) => observer.observe(s));
+
+const themeToggle = $('#themeToggle');
+function syncThemeLabel() {
+  const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+  themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+}
+themeToggle.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('theme', next); } catch (e) { /* ignore */ }
+  syncThemeLabel();
+});
+syncThemeLabel();
+
+$('#year').textContent = new Date().getFullYear();
+
+/* ---------- Init ---------- */
 renderProjects();
 renderCerts();
 loadGitHub();
