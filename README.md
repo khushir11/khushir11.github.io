@@ -1,26 +1,45 @@
-# Khushi Rai Portfolio
+# khushir11.github.io
 
-Static portfolio website ready for GitHub Pages.
+Personal portfolio of **Khushi Rai**: B.Tech Computer Science and Engineering (Software Engineering), SRM Institute of Science and Technology, class of 2027.
 
-## Files
+Live at **https://khushir11.github.io/**
 
-- `index.html` - page markup
-- `style.css` - all page styles and responsive layout
-- `script.js` - interactions, project/certification rendering, GitHub API loading, contact form behavior
-- `assets/` - profile photo, resume PDF, certificate assets, project screenshots, favicon
+It's a static site in plain HTML, CSS and JavaScript, with no build step and no framework. GitHub Pages serves it straight from the `main` branch.
 
-## Deploy To GitHub Pages
+## Structure
 
-1. Upload this folder's contents to a GitHub repository.
-2. Go to repository `Settings` > `Pages`.
-3. Select the branch and root folder.
-4. Save. GitHub Pages will publish the portfolio.
+```
+index.html          Page markup, SEO metadata, inline SVG icons
+style.css           Design tokens (dark/light), layout, components, responsive rules
+script.js           Project and certification data, case-study dialog, live GitHub stats, theme and nav
+MY-RESUME.pdf       Current resume (linked from the hero and contact sections)
+assets/
+  projects/         Real screenshots of Sleep360 and RecallIQ
+  certificates/     Certificate images shown in the lightbox
+  fonts/            Self-hosted Newsreader and Hanken Grotesk (SIL Open Font License)
+  *.pdf             Certificate PDFs
+  profile.jpg       Portrait
+robots.txt, sitemap.xml, .nojekyll
+```
 
-## Contact Form
+## Editing content
 
-The form validates name, email, and message. EmailJS support is wired in `script.js` through `EMAILJS_CONFIG`.
-If EmailJS keys are not added, the form falls back to opening the visitor's email client with the message pre-filled.
+- **Projects:** edit the `PROJECTS` array at the top of `script.js`. Each project has a summary, highlights, problem, implementation notes, tech list, links and screenshots. Featured projects appear in the order they're listed.
+- **Certifications:** edit the `CERTIFICATIONS` array in `script.js`.
+- **Resume:** replace `MY-RESUME.pdf` and keep the same file name.
+- **About, skills, experience, education, contact:** edit `index.html` directly.
 
-## Notes
+## GitHub section
 
-All buttons and links use relative paths where possible, so the site works directly on GitHub Pages.
+The stats come from the public GitHub REST API on each visit and are cached for 30 minutes in `sessionStorage`. The contribution graph is an image from `ghchart.rshah.org`. If either service is unavailable, the section shows a short message and a link to the GitHub profile instead of made-up numbers.
+
+## Run locally
+
+```bash
+python -m http.server 8080
+# open http://localhost:8080
+```
+
+## Deploy
+
+Push to `main`. In **Settings → Pages**, set the source to *Deploy from a branch*, choose `main` and `/ (root)`.
