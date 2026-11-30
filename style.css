@@ -437,3 +437,204 @@ dialog { color: var(--text); }
   .site-header, .theme-toggle, .shot-tabs, .gh-graph, .site-footer a { display: none; }
   .section { break-inside: avoid; }
 }
+
+
+/* ==========================================================================
+   Editorial dark refinement — visual hierarchy, project showcases and calm UI
+   ========================================================================== */
+:root,
+[data-theme="dark"] {
+  --bg: #101010;
+  --surface: #181818;
+  --surface-2: #222222;
+  --text: #F2EEE8;
+  --muted: #AAA39A;
+  --rule: #34312D;
+  --accent: #D7A96B;
+  --accent-ink: #17120C;
+  --link: #E7BD88;
+  --shadow: 0 28px 70px -38px rgba(0,0,0,.9);
+  --max: 1320px;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 78% 3%, rgba(215,169,107,.075), transparent 30rem),
+    var(--bg);
+}
+.site-header {
+  background: rgba(16,16,16,.88);
+  border-bottom-color: rgba(255,255,255,.07);
+}
+.header-inner { height: 72px; }
+.wordmark { font-size: 1.45rem; letter-spacing: -.03em; }
+.site-nav ul { gap: clamp(.8rem, 1.7vw, 1.6rem); }
+.site-nav a { font-size: .88rem; letter-spacing: .015em; }
+.hero {
+  min-height: min(760px, calc(100svh - var(--header-h)));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(4.5rem, 11vw, 9rem);
+  padding-bottom: clamp(4.5rem, 10vw, 8rem);
+}
+.hero::before {
+  content: "KHUSHI RAI  /  DEVELOPER PORTFOLIO";
+  display: block;
+  color: var(--accent);
+  font: 600 .75rem/1.2 var(--font-body);
+  letter-spacing: .19em;
+  margin-bottom: clamp(1.4rem, 3vw, 2.5rem);
+}
+.hero-name {
+  max-width: 10ch;
+  font-size: clamp(4.7rem, 13vw, 10.5rem);
+  line-height: .82;
+  letter-spacing: -.065em;
+  gap: 0 .22em;
+}
+.hero-name span:last-child { color: var(--accent); }
+.hero-body {
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, .75fr);
+  align-items: end;
+  gap: clamp(2rem, 7vw, 7rem);
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-top: 1.5rem;
+  border-top-color: rgba(255,255,255,.14);
+}
+.hero-kicker {
+  color: var(--accent);
+  font-size: .76rem;
+  font-weight: 650;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.hero-lede {
+  max-width: 18ch;
+  font-size: clamp(2rem, 4.1vw, 3.65rem);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+.hero-focus { max-width: 48ch; font-size: 1rem; }
+.hero-facts {
+  padding: 1.4rem 1.5rem;
+  background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+}
+.hero-facts > div + div { padding-top: 1rem; border-top: 1px solid var(--rule); }
+.actions { gap: .65rem; }
+.button { border-radius: 5px; min-height: 48px; padding-inline: 1.15rem; }
+.button-primary { font-weight: 650; }
+.section {
+  padding: clamp(4rem, 8vw, 7.5rem) 0;
+  grid-template-columns: minmax(150px, 2.5fr) 9.5fr;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+}
+.section-num { font-family: var(--font-body); font-size: .8rem; font-weight: 650; letter-spacing: .16em; }
+.section-head h2 { font-size: clamp(1.65rem, 2.5vw, 2.25rem); letter-spacing: -.035em; }
+.prose p { font-size: 1.04rem; }
+.portrait img { border-radius: 10px; filter: saturate(.82); }
+.skill-table > div { padding: 1.25rem 1.35rem; border: 1px solid var(--rule); border-bottom: 0; background: rgba(255,255,255,.018); }
+.skill-table > div:first-child { padding-top: 1.25rem; border-radius: 8px 8px 0 0; }
+.skill-table > div:last-child { border-bottom: 1px solid var(--rule); border-radius: 0 0 8px 8px; }
+.skill-table dt { font-size: .9rem; }
+.skill-table dd { font-size: 1.02rem; }
+.role { padding: 1.5rem; border: 1px solid var(--rule); border-radius: 10px; background: rgba(255,255,255,.018); }
+.role-what h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.role-what ul { margin-top: 1rem; }
+.project-list { gap: 2rem; counter-reset: project; }
+.project {
+  counter-increment: project;
+  padding: clamp(1.1rem, 3vw, 2.2rem);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  box-shadow: var(--shadow);
+  gap: 1.4rem;
+}
+.project-top { align-items: start; }
+.project-top::before {
+  content: "0" counter(project);
+  color: var(--accent);
+  font: 600 .78rem/1.4 var(--font-body);
+  letter-spacing: .13em;
+  width: 2rem;
+  flex: none;
+  padding-top: .55rem;
+}
+.project-title { font-size: clamp(2.3rem, 5vw, 4.2rem); letter-spacing: -.045em; }
+.project-kind { margin-left: auto; text-align: right; font-size: .9rem; }
+.shot-frame {
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: #0b0b0b;
+  border-color: rgba(255,255,255,.16);
+}
+.shot-frame img { object-fit: contain; object-position: center; }
+.shot-tabs { gap: .5rem; }
+.shot-tab { border-radius: 4px; padding: .55rem .9rem; }
+.project-grid { grid-template-columns: minmax(0, 1.4fr) minmax(220px, .65fr); gap: clamp(1.5rem, 4vw, 4rem); }
+.project-summary { font-size: 1.15rem; line-height: 1.65; }
+.project-highlights { margin-top: 1.25rem; }
+.project-highlights li { padding-block: .5rem; }
+.project-side {
+  padding: 1.2rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: rgba(0,0,0,.13);
+}
+.project-side dd { margin-bottom: 1.25rem; }
+.stack { gap: .45rem; }
+.stack li { border: 1px solid rgba(255,255,255,.08); border-radius: 4px; background: #242321; color: #E7DED2; padding: .35rem .6rem; }
+.project .actions { padding-top: .3rem; }
+.demo-panel {
+  min-height: 280px;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(215,169,107,.18), transparent 18rem),
+    linear-gradient(135deg, #24211d, #111);
+}
+.archive-item { padding-block: 1.4rem; }
+.cert { padding-block: 1.5rem; }
+.cert-thumb, .cert-thumb-empty { border-radius: 6px; }
+.github-intro { max-width: 48ch; font-size: 1.1rem; color: var(--muted); }
+.github-card {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: radial-gradient(ellipse at 90% 0%, rgba(215,169,107,.15), transparent 24rem), var(--surface);
+}
+.github-label { color: var(--accent); font-size: .72rem; font-weight: 650; letter-spacing: .16em; }
+.github-card h3 { font-size: clamp(2rem, 4vw, 3.2rem); margin: .7rem 0; }
+.github-card p { color: var(--muted); max-width: 45ch; margin: 0; }
+.gh-graph { background: #171614; border-radius: 8px; border-color: var(--rule); }
+.gh-graph img { min-width: 560px; }
+.contact-email { font-size: clamp(1.6rem, 4vw, 3rem); }
+.site-footer { border-top-color: var(--rule); }
+
+@media (max-width: 900px) {
+  .hero { min-height: auto; }
+  .hero-body { grid-template-columns: 1fr; }
+  .hero-facts { max-width: 620px; }
+  .section { grid-template-columns: 1fr; }
+  .section-head { display: flex; align-items: baseline; gap: 1rem; }
+}
+@media (max-width: 640px) {
+  .hero-name { font-size: clamp(4rem, 19vw, 7rem); }
+  .hero-lede { font-size: clamp(1.9rem, 8vw, 2.7rem); }
+  .project { padding: 1rem; }
+  .project-top { display: grid; grid-template-columns: 2rem 1fr; }
+  .project-top::before { grid-row: span 2; }
+  .project-kind { margin: 0; text-align: left; grid-column: 2; }
+  .project-grid { grid-template-columns: 1fr; }
+  .github-card { align-items: start; flex-direction: column; }
+  .gh-graph { margin-inline: 0; }
+}
