@@ -113,7 +113,6 @@ const CERTIFICATIONS = [
     ]
   },
   {
-    {
   name: 'AWS Academy Graduate: Generative AI Foundations',
   issuer: 'AWS Academy',
   date: 'October 2025',
@@ -126,7 +125,6 @@ const CERTIFICATIONS = [
     }
   ]
 },
-  },
   {
     name: 'AWS Certified Cloud Practitioner',
     issuer: 'Amazon Web Services',
