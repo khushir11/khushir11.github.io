@@ -113,12 +113,19 @@ const CERTIFICATIONS = [
     ]
   },
   {
-    name: 'AWS Academy Graduate: Generative AI Foundations',
-    issuer: 'AWS Academy',
-    date: 'October 2025',
-    credential: null,
-    image: null,
-    links: [{ label: 'Verify on Credly', href: 'https://www.credly.com/badges/c7f85fce-8afe-46cd-b953-7f28200f90af' }]
+    {
+  name: 'AWS Academy Graduate: Generative AI Foundations',
+  issuer: 'AWS Academy',
+  date: 'October 2025',
+  credential: null,
+  image: null,
+  links: [
+    {
+      label: 'View Certificate',
+      href: 'https://drive.google.com/file/d/1Y8chHFAMk1ghcmzG_ad5-CcSfU6HFUg-/view?usp=drivesdk'
+    }
+  ]
+},
   },
   {
     name: 'AWS Certified Cloud Practitioner',
